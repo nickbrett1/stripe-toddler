@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/stripe/stripe-terminal-ios",
       "state" : {
-        "revision" : "c027d6dc2258c774412cb7933cbb959488c16b63",
-        "version" : "5.8.0"
+        "revision" : "c57f118320e1ff8724b1f735c1828e226e715d79",
+        "version" : "6.1.0"
       }
     }
   ],
