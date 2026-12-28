@@ -2,6 +2,14 @@
 # This file is executed every time the dev container starts up or resumes.
 # It automatically checks if tailscaled, sshd, and socat are running and starts them if not.
 
+# postStartCommand runs under a non-login shell, which never sources ~/.profile
+# or ~/.bashrc, so ~/.local/bin (where the goose wrapper and other user tools
+# live) is not on PATH. Put it there before starting the container agent.
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
 echo "INFO: Checking SSH service status..."
 if ! pgrep -x sshd >/dev/null; then
     echo "INFO: SSH service not running. Starting it..."

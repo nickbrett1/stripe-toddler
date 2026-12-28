@@ -51,10 +51,14 @@ if [ -z "${LITELLM_HOST:-}" ]; then
 fi
 
 # --- OPTIONAL: MCP servers that read tokens from the environment -------------
-if [ -z "${FINTECHNICK_MCP:-}" ]; then
+# Only warn when the goose config actually declares one of these legacy stdio
+# extensions. Since the config moved to the MCPHub dev group, github and
+# fintechnick are served by MCPHub and need no token in goose's own env.
+GOOSE_CONFIG="${GOOSE_CONFIG:-$HOME/.config/goose/config.yaml}"
+if grep -q '^  fintechnick:' "$GOOSE_CONFIG" 2>/dev/null && [ -z "${FINTECHNICK_MCP:-}" ]; then
   OPT_MISSING="$OPT_MISSING  - FINTECHNICK_MCP -> disables the fintechnick MCP (finance/credit-card tools)\n"
 fi
-if [ -z "${GITHUB_TOKEN:-}" ] && [ -z "${GITHUB_PERSONAL_ACCESS_TOKEN:-}" ]; then
+if grep -q '^  github:' "$GOOSE_CONFIG" 2>/dev/null && [ -z "${GITHUB_TOKEN:-}" ] && [ -z "${GITHUB_PERSONAL_ACCESS_TOKEN:-}" ]; then
   OPT_MISSING="$OPT_MISSING  - GITHUB_TOKEN (or GITHUB_PERSONAL_ACCESS_TOKEN) -> disables the github MCP\n"
 fi
 
